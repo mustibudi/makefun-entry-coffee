@@ -1,40 +1,34 @@
-"""Coffee machine note entry.
+"""Note for the shared coffee machine.
 
-Writes a single-line note (at most 180 characters) to
-/output/entry.txt so it can be printed and taped to the
-shared coffee machine.
+Writes the single-line note to /output/entry.txt, ready to print
+and tape above the pot.
 """
 
 from pathlib import Path
 
-MAX_LENGTH = 180
 OUTPUT = Path("/output/entry.txt")
 
-ENTRY = (
-    "Congrats to whoever left two drops: you've invented "
-    "homeopathic coffee. For the full-strength version, please "
-    "press BREW after your last cup. Standup is painful enough. Thanks!"
+NOTE = (
+    "To whoever left two drops at 8:47: bold of you to call that a "
+    "pot. Please press BREW after your last cup — standup is "
+    "punishment enough."
 )
 
 
-def validate_entry(text: str) -> str:
-    """Return text unchanged if it fits the note rules, else raise."""
-    if not text.strip():
-        raise ValueError("entry must not be empty")
-    if "\n" in text or "\r" in text:
-        raise ValueError("entry must be a single line")
+MAX_LENGTH = 180
+
+
+def validate(text: str) -> str:
+    if not text.strip() or "\n" in text or "\r" in text:
+        raise ValueError("the note has to be a single line")
     if len(text) > MAX_LENGTH:
-        raise ValueError(
-            f"entry is {len(text)} characters; limit is {MAX_LENGTH}"
-        )
+        raise ValueError(f"{len(text)} characters; limit is {MAX_LENGTH}")
     return text
 
 
 def main() -> None:
-    """Validate the note, then write it to the output file."""
-    note = validate_entry(ENTRY)
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
-    OUTPUT.write_text(note, encoding="utf-8")
+    OUTPUT.write_text(validate(NOTE), encoding="utf-8")
     OUTPUT.chmod(0o644)
 
 
