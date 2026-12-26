@@ -9,9 +9,9 @@ from pathlib import Path
 OUTPUT = Path("/output/entry.txt")
 
 NOTE = (
-    "To whoever left two drops at 8:47: bold of you to call that a "
-    "pot. Please press BREW after your last cup — standup is "
-    "punishment enough."
+    "To whoever left two drops at 8:47: thanks for keeping the pot "
+    "technically not empty. Please brew a fresh one next time — "
+    "we're coworkers, not lawyers."
 )
 
 
